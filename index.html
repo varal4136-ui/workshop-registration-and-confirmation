@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop Registration & Confirmation App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{background:#eef4ff;color:#333}
+.header{background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold}
+.container{padding:25px}
+.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.1);margin-bottom:20px}
+input,select,textarea{width:100%;padding:10px;margin-top:6px;margin-bottom:12px}
+button{background:#2563eb;color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ddd;padding:10px;text-align:center}
+th{background:#2563eb;color:#fff}
+.success{color:green;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="logo">Workshop Registration & Confirmation App</div>
+</div>
+
+<div class="container">
+<div class="card">
+<h2>Register for Workshop</h2>
+<input id="name" placeholder="Full Name">
+<input id="email" type="email" placeholder="Email">
+<input id="phone" placeholder="Phone Number">
+<select id="workshop">
+<option>Web Development</option>
+<option>Java Programming</option>
+<option>Python Programming</option>
+<option>UI/UX Design</option>
+<option>Artificial Intelligence</option>
+</select>
+<textarea id="comments" placeholder="Comments"></textarea>
+<button onclick="registerParticipant()">Register</button>
+<p id="msg" class="success"></p>
+</div>
+
+<div class="card">
+<h2>Statistics</h2>
+<p>Total Registrations: <span id="count">0</span></p>
+</div>
+
+<div class="card">
+<h2>Participants</h2>
+<table>
+<thead>
+<tr><th>Name</th><th>Email</th><th>Phone</th><th>Workshop</th></tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+</div>
+
+<script>
+let participants = JSON.parse(localStorage.getItem("participants") || "[]");
+
+function render(){
+document.getElementById("tbody").innerHTML="";
+participants.forEach(p=>{
+let row=`<tr>
+<td>${p.name}</td>
+<td>${p.email}</td>
+<td>${p.phone}</td>
+<td>${p.workshop}</td>
+</tr>`;
+document.getElementById("tbody").innerHTML += row;
+});
+document.getElementById("count").innerText=participants.length;
+}
+
+function registerParticipant(){
+let p={
+name:name.value,
+email:email.value,
+phone:phone.value,
+workshop:workshop.value
+};
+
+if(!p.name || !p.email || !p.phone){
+alert("Fill all required fields");
+return;
+}
+
+participants.push(p);
+localStorage.setItem("participants",JSON.stringify(participants));
+render();
+
+document.getElementById("msg").innerText =
+"Registration Confirmed for " + p.name + " (" + p.workshop + ")";
+
+name.value="";
+email.value="";
+phone.value="";
+comments.value="";
+}
+
+render();
+</script>
+</body>
+</html>
